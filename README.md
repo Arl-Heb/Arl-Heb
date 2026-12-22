@@ -1,5 +1,5 @@
 <p align="center">
-<img src="./assets/header.svg" width="100%" align="top" alt="Arleia Hebberd. Building better systems. Tech, data and AI. From the problem to working code. Ten years leading frontline teams, now building the software. I like systems that make sense to the people who use them.">
+<img src="./assets/header.svg" width="100%" align="top" alt="Arleia Hebberd. Building better systems. Fast from idea to working build. Heading towards medical AI. I build whatever comes to mind, quickly and efficiently. My goal is to work in AI for healthcare.">
 <img src="./assets/stats.svg" width="100%" align="top" alt="GitHub stats, redrawn daily from live data">
 <img src="./assets/sky.svg" width="100%" align="top" alt="A year of contributions drawn as a night sky, one star per day">
 <img src="./assets/projects.svg" width="100%" align="top" alt="Things I've built">

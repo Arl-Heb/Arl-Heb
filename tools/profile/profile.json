@@ -4,68 +4,140 @@
   "name": "Arleia Hebberd",
   "typed_lines": [
     "Building better systems",
-    "Tech, data and AI",
-    "From the problem to working code"
+    "Fast from idea to working build",
+    "Heading towards medical AI"
   ],
   "location": "Ōtautahi Christchurch, Aotearoa New Zealand",
   "coordinates": "43.53 S  172.63 E",
   "about": [
-    "Ten years leading frontline teams, now building the software.",
-    "I like systems that make sense to the people who use them."
+    "I build whatever comes to mind, quickly and efficiently.",
+    "My goal is to work in AI for healthcare."
   ],
   "links": [
-    {"id": "portfolio", "label": "PORTFOLIO", "value": "arleiahebberd.nz", "url": "https://arleiahebberd.nz"},
-    {"id": "linkedin", "label": "LINKEDIN", "value": "arleia-hebberd", "url": "https://www.linkedin.com/in/arleia-hebberd-a33014194/"},
-    {"id": "email", "label": "EMAIL", "value": "arleia.hebberd@outlook.com", "url": "mailto:arleia.hebberd@outlook.com"}
+    {
+      "id": "portfolio",
+      "label": "PORTFOLIO",
+      "value": "arleiahebberd.nz",
+      "url": "https://arleiahebberd.nz"
+    },
+    {
+      "id": "linkedin",
+      "label": "LINKEDIN",
+      "value": "arleia-hebberd",
+      "url": "https://www.linkedin.com/in/arleia-hebberd-a33014194/"
+    },
+    {
+      "id": "email",
+      "label": "EMAIL",
+      "value": "arleia.hebberd@outlook.com",
+      "url": "mailto:arleia.hebberd@outlook.com"
+    }
   ],
   "projects": [
     {
       "id": "trademe",
       "title": "Trade Me Listing Checker",
       "text": "Flags counterfeit and scam patterns in a Trade Me listing before you bid or buy.",
-      "tech": ["Node.js", "Express", "JavaScript"],
+      "tech": [
+        "Node.js",
+        "Express",
+        "JavaScript"
+      ],
       "url": "https://github.com/Arl-Heb/trademe-listing-checker"
     },
     {
       "id": "clash-hub",
       "title": "Clash Hub",
       "text": "Clash Royale player profiles, recent matches and clan search, behind a serverless API proxy.",
-      "tech": ["JavaScript", "Serverless API", "HTML and CSS"],
+      "tech": [
+        "JavaScript",
+        "Serverless API",
+        "HTML and CSS"
+      ],
       "url": "https://github.com/Arl-Heb/ClashRoyale-API-Project-Hosted"
     },
     {
       "id": "op-shop-guide",
       "title": "Christchurch Op Shop Guide",
       "text": "A searchable map of Christchurch op shops, filtered by category and opening day.",
-      "tech": ["Leaflet", "OpenStreetMap", "Vanilla JS"],
+      "tech": [
+        "Leaflet",
+        "OpenStreetMap",
+        "Vanilla JS"
+      ],
       "url": "https://github.com/Arl-Heb/mission-2-op-shop-website"
     },
     {
       "id": "nzftc",
       "title": "NZFTC Employee System",
       "text": "Desktop app for leave, payroll, training and grievances, with tests run on every push.",
-      "tech": ["C#", "WPF", "Entity Framework"],
+      "tech": [
+        "C#",
+        "WPF",
+        "Entity Framework"
+      ],
       "url": "https://github.com/Arl-Heb/Project-1-Comprehensive-Employee-Management-System-for-NZFTC"
     },
     {
       "id": "diego",
       "title": "Diego the Owl",
       "text": "A 3D owl you can spin and zoom, built entirely from simple Three.js shapes.",
-      "tech": ["Three.js", "JavaScript"],
+      "tech": [
+        "Three.js",
+        "JavaScript"
+      ],
       "url": "https://github.com/Arl-Heb/diego-the-owl"
     },
     {
       "id": "portfolio",
       "title": "Portfolio",
       "text": "The longer story: projects, background and how to get in touch.",
-      "tech": ["Three.js", "GitHub Pages"],
+      "tech": [
+        "Three.js",
+        "GitHub Pages"
+      ],
       "url": "https://arleiahebberd.nz"
     }
   ],
   "stack": [
-    {"label": "I BUILD WITH", "items": ["JavaScript", "HTML", "CSS", "C#", "SQL"]},
-    {"label": "LIBRARIES", "items": ["Three.js", "Node.js", "Express", "Leaflet", ".NET and WPF", "Entity Framework"]},
-    {"label": "AROUND THE CODE", "items": ["REST APIs", "Git", "GitHub Actions", "Vercel"]},
-    {"label": "ALSO USED", "items": ["Python", "Java", "Power BI", "Active Directory"]}
+    {
+      "label": "I BUILD WITH",
+      "items": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "C#",
+        "SQL"
+      ]
+    },
+    {
+      "label": "LIBRARIES",
+      "items": [
+        "Three.js",
+        "Node.js",
+        "Express",
+        "Leaflet",
+        ".NET and WPF",
+        "Entity Framework"
+      ]
+    },
+    {
+      "label": "AROUND THE CODE",
+      "items": [
+        "REST APIs",
+        "Git",
+        "GitHub Actions",
+        "Vercel"
+      ]
+    },
+    {
+      "label": "ALSO USED",
+      "items": [
+        "Python",
+        "Java",
+        "Power BI",
+        "Active Directory"
+      ]
+    }
   ]
 }
