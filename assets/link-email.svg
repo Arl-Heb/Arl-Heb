@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="293.33" height="104" viewBox="0 0 293.33 104" role="img">
+<title>Email: arleia.hebberd@outlook.com</title>
+<style>
+.mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
+.sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes orbit{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes redraw{0%{stroke-dashoffset:1;opacity:1}35%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}2%{opacity:1}9%{transform:translate(-260px,120px);opacity:0}100%{transform:translate(-260px,120px);opacity:0}}
+.t1{animation:tw 3.1s ease-in-out infinite}
+.t2{animation:tw 4.3s ease-in-out infinite}
+.t3{animation:tw 5.7s ease-in-out infinite}
+.t4{animation:tw 7.9s ease-in-out infinite}
+.rise{opacity:0;animation:rise .7s ease-out forwards}
+.fade{opacity:0;animation:fade .9s ease-out forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<defs></defs>
+<rect width="293.33" height="104" fill="#000000"/><rect x="0" y="8" width="269.33" height="88" rx="12" fill="#05070B" stroke="#1E293B"/><rect x="0" y="8" width="269.33" height="88" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" pathLength="1" stroke-dasharray=".1 .9" style="animation:orbit 7s linear infinite;animation-delay:-4.6s"/><text class="mono" x="20" y="44" font-size="9.5" font-weight="700" fill="#7DD3FC" text-anchor="start" textLength="36" lengthAdjust="spacing" >EMAIL</text><text class="mono" x="20" y="70" font-size="11" font-weight="400" fill="#F8FAFC" text-anchor="start" textLength="171.6" lengthAdjust="spacing" >arleia.hebberd@outlook.com</text>
+</svg>
