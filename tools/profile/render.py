@@ -473,7 +473,7 @@ def stack_panel(profile):
     labels = []
     y = 78
     for r, group in enumerate(profile["stack"]):
-        quiet = r == len(profile["stack"]) - 1
+        quiet = group["label"] == "ALSO USED"      # an "also used" row, if there is one, is drawn dimmer
         if MOBILE:
             labels.append((y + 10, group["label"]))     # label sits above its chips on a phone
             y += 22

@@ -10,8 +10,7 @@
   "location": "Ōtautahi Christchurch, Aotearoa New Zealand",
   "coordinates": "43.53 S  172.63 E",
   "about": [
-    "I build whatever comes to mind, quickly and efficiently.",
-    "My goal is to work in AI for healthcare."
+    "I like systems that make sense to the people who use them."
   ],
   "links": [
     {
@@ -62,7 +61,6 @@
       "items": [
         "SQLite",
         "Supabase",
-        "PostgreSQL",
         "Firebase Firestore"
       ]
     },
@@ -80,20 +78,9 @@
       "items": [
         "Claude",
         "Claude Code",
-        "ChatGPT",
         "Codex",
-        "Microsoft Copilot",
         "Ollama",
         "Azure AI"
-      ]
-    },
-    {
-      "label": "ALSO USED",
-      "items": [
-        "Python",
-        "Java",
-        "Power BI",
-        "Active Directory"
       ]
     }
   ]
