@@ -32,7 +32,9 @@ LINE = "#1E293B"
 
 W = 800      # a narrower canvas makes everything draw bigger in the README column
 PAD = 28
-EDGE = 16    # outer margin for the card and link boxes
+EDGE = 16    # outer margin for the link boxes
+MOBILE = False
+PREFIX = ""  # the phone versions are saved with m- in front of the name
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -108,7 +110,7 @@ def svg(width, height, title, body, defs=""):
 
 
 def save(name, text):
-    path = ASSETS / name
+    path = ASSETS / (PREFIX + name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
 
@@ -186,7 +188,6 @@ def typed(lines, x, y, size):
 
 
 def header(profile):
-    height = 360
     rng = random.Random(1997)
 
     # Mahutonga, the Southern Cross, with the two pointer stars beside it
@@ -201,50 +202,75 @@ def header(profile):
     }
     lines = [("gacrux", "acrux", 0.6), ("mimosa", "imai", 1.5)]
 
+    if MOBILE:
+        # on a phone the constellation sits above the words instead of beside them
+        about = [line for text in profile["about"] for line in wrap(text, 44)]
+        height = 360 + 23 * len(about) + 62      # grows if the about text wraps onto more lines
+        crux = {k: ((x - 420) * 0.55 + 186, (y - 64) * 0.55 + 30, r * 0.85) for k, (x, y, r) in crux.items()}
+        haze = (250, 100, 200, 130)
+        shoot = (330, 24)
+        label = (PAD, 44)
+        rows = {"greeting": 226, "name": 272, "name_size": 40, "rule": 292, "typed": 326, "typed_size": 15, "about": 360}
+    else:
+        height = 360
+        haze = (610, 170, 330, 210)
+        shoot = (760, 38)
+        label = (646, 286)
+        rows = {"greeting": 96, "name": 158, "name_size": 58, "rule": 186, "typed": 228, "typed_size": 17, "about": 268}
+        about = profile["about"]
+
     body = ['<rect width="%s" height="%s" rx="18" fill="%s"/>' % (W, height + 30, BG)]
-    body.append('<ellipse cx="610" cy="170" rx="330" ry="210" fill="url(#haze)"/>')
-    body.append(starfield(rng, 130, W, height))
+    body.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#haze)"/>' % haze)
+    body.append(starfield(rng, 70 if MOBILE else 130, W, height))
 
     # one shooting star every so often
     body.append('<g style="animation:shoot 11s linear infinite;animation-delay:2s;opacity:0">'
-                '<line x1="760" y1="38" x2="720" y2="56" stroke="url(#trail)" stroke-width="1.4" stroke-linecap="round"/></g>')
+                '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="url(#trail)" stroke-width="1.4" stroke-linecap="round"/></g>'
+                % (shoot[0], shoot[1], shoot[0] - 40, shoot[1] + 18))
 
     for a, b, delay in lines:
         ax, ay, _ = crux[a]
         bx, by, _ = crux[b]
         body.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" stroke-opacity=".7" '
                     'pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" '
-                    'style="animation:draw 1.6s ease-in-out %ss forwards"/>' % (ax, ay, bx, by, ICE, delay))
+                    'style="animation:draw 1.6s ease-in-out %ss forwards"/>' % (num(ax), num(ay), num(bx), num(by), ICE, delay))
     hx, hy, _ = crux["hadar"]
     rx, ry, _ = crux["rigil"]
     body.append('<line class="fade" style="animation-delay:2.8s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" '
-                'stroke-dasharray="2 6"/>' % (hx, hy, rx, ry, DIM))
+                'stroke-dasharray="2 6"/>' % (num(hx), num(hy), num(rx), num(ry), DIM))
 
     for i, (name, (x, y, r)) in enumerate(crux.items()):
         body.append('<circle cx="%s" cy="%s" r="%s" fill="url(#glow)" style="animation:pulse %ss ease-in-out infinite;'
-                    'animation-delay:-%ss"/>' % (x, y, num(r * 5), num(3.5 + i * 0.6), num(i * 0.9)))
-        body.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (x, y, r, STAR))
+                    'animation-delay:-%ss"/>' % (num(x), num(y), num(r * 5), num(3.5 + i * 0.6), num(i * 0.9)))
+        body.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (num(x), num(y), num(r), STAR))
 
     body.append('<g class="fade" style="animation-delay:3.2s">'
-                + mono(646, 286, "MĀHUTONGA", 9.5, DIM, spacing=1.5)
-                + mono(646, 301, "SOUTHERN CROSS", 9.5, FAINT, spacing=1.5) + '</g>')
+                + mono(label[0], label[1], "MĀHUTONGA", 9.5, DIM, spacing=1.5)
+                + mono(label[0], label[1] + 15, "SOUTHERN CROSS", 9.5, FAINT, spacing=1.5) + '</g>')
 
-    # words on the left
-    body.append('<g class="rise" style="animation-delay:.2s">' + mono(PAD, 96, profile["greeting"], 12, MUTED, spacing=3) + '</g>')
+    # the words
+    body.append('<g class="rise" style="animation-delay:.2s">'
+                + mono(PAD, rows["greeting"], profile["greeting"], 12, MUTED, spacing=3) + '</g>')
     body.append('<g class="rise" style="animation-delay:.45s">'
-                + sans(PAD - 3, 158, profile["name"], 58, STAR, 300, extra='letter-spacing="1"') + '</g>')
-    body.append('<line class="fade" style="animation-delay:.9s" x1="%s" y1="186" x2="%s" y2="186" stroke="%s" stroke-width="2"/>'
-                % (PAD, PAD + 56, ICE))
-    body.append(typed(profile["typed_lines"], PAD, 228, 17))
+                + sans(PAD - 2, rows["name"], profile["name"], rows["name_size"], STAR, 300, extra='letter-spacing="1"') + '</g>')
+    body.append('<line class="fade" style="animation-delay:.9s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'
+                % (PAD, rows["rule"], PAD + 56, rows["rule"], ICE))
+    body.append(typed(profile["typed_lines"], PAD, rows["typed"], rows["typed_size"]))
 
-    y = 268
-    for i, line in enumerate(profile["about"]):
+    y = rows["about"]
+    for i, line in enumerate(about):
         body.append('<g class="rise" style="animation-delay:%ss">%s</g>' % (num(1.1 + i * 0.2), sans(PAD, y, line, 14.5, MUTED)))
         y += 23
 
-    body.append('<g class="fade" style="animation-delay:1.8s">'
-                + mono(PAD, 334, profile["location"].upper(), 10, DIM, spacing=1.5)
-                + mono(W - PAD, 334, profile["coordinates"], 10, DIM, anchor="end", spacing=1.5) + '</g>')
+    place = profile["location"].upper()
+    if MOBILE:
+        body.append('<g class="fade" style="animation-delay:1.8s">'
+                    + mono(PAD, height - 38, place, 9, DIM, spacing=1)
+                    + mono(PAD, height - 22, profile["coordinates"], 9, DIM, spacing=1) + '</g>')
+    else:
+        body.append('<g class="fade" style="animation-delay:1.8s">'
+                    + mono(PAD, 334, place, 10, DIM, spacing=1.5)
+                    + mono(W - PAD, 334, profile["coordinates"], 10, DIM, anchor="end", spacing=1.5) + '</g>')
 
     defs = (GLOW
             + '<radialGradient id="haze"><stop offset="0" stop-color="%s" stop-opacity=".10"/>'
@@ -287,9 +313,10 @@ def stats_panel(stats):
         return
 
     tiles = pick_tiles(stats)
-    rows = (len(tiles) + 3) // 4
-    gap = 16
-    tile_w = (W - 2 * PAD - 3 * gap) / 4
+    cols = 2 if MOBILE else 4
+    rows = (len(tiles) + cols - 1) // cols
+    gap = 12 if MOBILE else 16
+    tile_w = (W - 2 * PAD - (cols - 1) * gap) / cols
     tile_h = 92
     top = 70
 
@@ -318,16 +345,16 @@ def stats_panel(stats):
 
     described = []
     for i, (value, label) in enumerate(tiles):
-        x = PAD + (i % 4) * (tile_w + gap)
-        y = top + (i // 4) * (tile_h + gap)
+        x = PAD + (i % cols) * (tile_w + gap)
+        y = top + (i // cols) * (tile_h + gap)
         text = "{:,}".format(value) if isinstance(value, int) else str(value)
-        size = 34 if len(text) <= 6 else 24
+        size = 34 if isinstance(value, int) or text.isdigit() else (22 if MOBILE else 28)      # words like Wednesday need less room
         described.append("%s %s" % (label.lower(), text))
         body.append('<g class="rise" style="animation-delay:%ss">' % num(0.12 * i)
                     + '<rect x="%s" y="%s" width="%s" height="%s" rx="10" fill="none" stroke="%s"/>' % (num(x), y, num(tile_w), tile_h, LINE)
                     + '<circle class="t%d" cx="%s" cy="%s" r="1.6" fill="%s"/>' % (i % 4 + 1, num(x + tile_w - 16), y + 16, ICE)
                     + sans(x + 16, y + 50, text, size, STAR, 300)
-                    + mono(x + 16, y + 74, label, 8.6, MUTED, spacing=0.6) + '</g>')
+                    + mono(x + 16, y + 74, label, 8 if MOBILE else 8.6, MUTED, spacing=0.3 if MOBILE else 0.6) + '</g>')
 
     if shown:
         bar_w = W - 2 * PAD
@@ -363,7 +390,7 @@ def sky_panel(stats, calendar):
         save("sky.svg", svg(W, 150, "Night sky: waiting for the first refresh", body, GLOW))
         return
 
-    height = 356
+    height = 392 if MOBILE else 356
     rng = random.Random(len(calendar))
     first = datetime.date.fromisoformat(calendar[0]["date"])
     start = first - datetime.timedelta(days=(first.weekday() + 1) % 7)   # back to the Sunday
@@ -382,7 +409,12 @@ def sky_panel(stats, calendar):
         return 1 if rank <= 0.4 else 2 if rank <= 0.7 else 3 if rank <= 0.92 else 4
 
     body = ['<rect width="%s" height="%s" fill="%s"/>' % (W, height, BG), heading("02", "A YEAR OF WORK AS A NIGHT SKY")]
-    body.append(mono(PAD, 66, "ONE STAR PER DAY. THE MORE I SHIPPED, THE BRIGHTER IT BURNS.", 9.5, DIM, spacing=1.2))
+    note = ["ONE STAR PER DAY. THE MORE I SHIPPED, THE BRIGHTER IT BURNS."]
+    if MOBILE:
+        note = ["ONE STAR PER DAY.", "THE MORE I SHIPPED, THE BRIGHTER IT BURNS."]
+        top += 14
+    for i, line in enumerate(note):
+        body.append(mono(PAD, 66 + i * 14, line, 9 if MOBILE else 9.5, DIM, spacing=1 if MOBILE else 1.2))
 
     points = []
     quiet = []
@@ -392,7 +424,7 @@ def sky_panel(stats, calendar):
         date = datetime.date.fromisoformat(day["date"])
         col = (date - start).days // 7
         row = (date.weekday() + 1) % 7
-        x = PAD + 10 + col * pitch_x + rng.uniform(-4, 4)
+        x = PAD + 10 + col * pitch_x + rng.uniform(-2, 2) * (1 if MOBILE else 2)
         y = top + row * pitch_y + rng.uniform(-7, 7)
         if date.day == 1:
             month_marks[(date.year, date.month)] = PAD + 10 + col * pitch_x
@@ -432,7 +464,7 @@ def sky_panel(stats, calendar):
 
     for (year, month), x in month_marks.items():
         if x < W - PAD - 20:
-            body.append(mono(x, top + 7 * pitch_y + 14, MONTHS[month - 1].upper(), 9, DIM, spacing=1))
+            body.append(mono(x, top + 7 * pitch_y + 14, MONTHS[month - 1].upper(), 7.5 if MOBILE else 9, DIM, spacing=0.5 if MOBILE else 1))
 
     caption = "{:,} contributions in the last year".format(stats["contributions_year"]) if stats else ""
     best = max(calendar, key=lambda d: d["count"])
@@ -441,144 +473,121 @@ def sky_panel(stats, calendar):
         caption += ". Brightest star: %d %s, with %d." % (date.day, MONTHS[date.month - 1], best["count"])
         bx, by = next((p[1], p[2]) for p in points if p[0] is best)
         body.append('<circle cx="%s" cy="%s" r="7" fill="none" stroke="%s" stroke-width=".8" class="t2"/>' % (num(bx), num(by), STAR))
-    body.append(sans(PAD, height - 26, caption, 13.5, MUTED))
+    parts = wrap(caption, 46) if MOBILE else [caption]
+    for i, line in enumerate(parts):
+        body.append(sans(PAD, height - 26 - 19 * (len(parts) - 1 - i), line, 13.5, MUTED))
 
     save("sky.svg", svg(W, height, "A year of work as a night sky. " + caption, "".join(body), GLOW))
 
 
 # ---------------------------------------------------------------
-# Section titles, project cards, stack, links and footer
+# Section titles, tools, links and footer
 # ---------------------------------------------------------------
-def title_panel(name, index, label, note=""):
+def title_panel(name, index, label):
     body = '<rect width="%s" height="70" fill="%s"/>' % (W, BG) + heading(index, label, 46)
     save(name, svg(W, 70, label.capitalize(), body))
 
 
-def public_projects(profile, stats):
-    """Only keep project cards whose repo is public. Cards with no repo, like the portfolio, always stay."""
-    if not stats or "public_repos" not in stats:
-        return profile["projects"]
-    public = [name.lower() for name in stats["public_repos"]]
-    return [p for p in profile["projects"] if "repo" not in p or p["repo"].lower() in public]
-
-
-def project_cards(projects):
-    for old in ASSETS.glob("card-*.svg"):
-        old.unlink()
-
-    height = 196
-    for i, project in enumerate(projects):
-        # an odd card left at the end gets the full width to itself
-        alone = i == len(projects) - 1 and i % 2 == 0
-        width = W if alone else W / 2
-        x = EDGE if i % 2 == 0 else 12
-        box_w = width - x - (EDGE if alone or i % 2 else 12)
-        box = 'x="%s" y="10" width="%s" height="%s" rx="12"' % (num(x), num(box_w), height - 20)
-        inner = x + 22
-
-        body = ['<rect width="%s" height="%s" fill="%s"/>' % (num(width), height, BG)]
-        body.append('<rect %s fill="#05070B" stroke="%s"/>' % (box, LINE))
-        # a point of light that travels round the border
-        body.append('<rect %s fill="none" stroke="%s" stroke-width="1.4" stroke-linecap="round" pathLength="1" '
-                    'stroke-dasharray=".07 .93" style="animation:orbit 9s linear infinite;animation-delay:-%ss"/>'
-                    % (box, ICE, num(i * 1.7)))
-        body.append(mono(inner, 46, "%02d" % (i + 1), 10.5, ICE, weight=700, spacing=1))
-        ax = x + box_w - 30
-        body.append('<path d="M%s 46 l9 -9 m-7 0 h7 v7" fill="none" stroke="%s" stroke-width="1.4" stroke-linecap="round" '
-                    'stroke-linejoin="round"/>' % (num(ax), MUTED))
-        body.append(sans(inner, 78, project["title"], 19, STAR, 600))
-        y = 104
-        for line in wrap(project["text"], 100 if alone else 46)[:3]:
-            body.append(sans(inner, y, line, 13.5, MUTED))
-            y += 20
-        body.append(mono(inner, height - 32, "  /  ".join(project["tech"]).upper(), 9.5, ICE, spacing=0.8))
-
-        title = "%s. %s %s." % (project["title"], project["text"], ", ".join(project["tech"]))
-        save("card-%s.svg" % project["id"], svg(width, height, title, "".join(body)))
-
-
 def stack_panel(profile):
-    row_h = 46
-    top = 78
-    height = top + row_h * len(profile["stack"]) + 14
-    body = ['<rect width="%s" height="%s" fill="%s"/>' % (W, height, BG), heading("04", "TOOLS I USE")]
-    count = 0
+    """Tools as rows of chips. Chips wrap onto a new line when a row is full."""
+    chips = []
+    labels = []
+    y = 78
     for r, group in enumerate(profile["stack"]):
-        y = top + r * row_h
         quiet = r == len(profile["stack"]) - 1
-        body.append(mono(PAD, y + 19, group["label"], 9.5, DIM, spacing=1.5))
-        x = PAD + 140
+        if MOBILE:
+            labels.append((y + 10, group["label"]))     # label sits above its chips on a phone
+            y += 22
+            start = PAD
+        else:
+            labels.append((y + 19, group["label"]))
+            start = PAD + 140
+        x = start
         for item in group["items"]:
             chip_w = mono_width(item, 12) + 22
-            body.append('<g class="rise" style="animation-delay:%ss">' % num(0.07 * count)
-                        + '<rect x="%s" y="%s" width="%s" height="30" rx="15" fill="none" stroke="%s"/>'
-                          % (num(x), y, num(chip_w), LINE if quiet else FAINT)
-                        + mono(x + 11, y + 19.5, item, 12, MUTED if quiet else STAR) + '</g>')
+            if x + chip_w > W - PAD:
+                x = start
+                y += 38
+            chips.append((x, y, chip_w, item, quiet))
             x += chip_w + 8
-            count += 1
+        y += 50 if MOBILE else 46
+
+    height = y + 8
+    body = ['<rect width="%s" height="%s" fill="%s"/>' % (W, height, BG), heading("03", "TOOLS I USE")]
+    for ly, label in labels:
+        body.append(mono(PAD, ly, label, 9.5, DIM, spacing=1.5))
+    for i, (x, cy, chip_w, item, quiet) in enumerate(chips):
+        body.append('<g class="rise" style="animation-delay:%ss">' % num(0.07 * i)
+                    + '<rect x="%s" y="%s" width="%s" height="30" rx="15" fill="none" stroke="%s"/>'
+                      % (num(x), cy, num(chip_w), LINE if quiet else FAINT)
+                    + mono(x + 11, cy + 19.5, item, 12, MUTED if quiet else STAR) + '</g>')
     title = "Tools I use. " + ". ".join("%s: %s" % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])
     save("stack.svg", svg(W, height, title, "".join(body)))
 
 
-def link_tiles(profile):
-    count = len(profile["links"])
-    width, height = W / count, 104
+def link_rows(profile):
+    """One full width row per link, so each one is easy to read and tap on a phone."""
+    height = 78 if MOBILE else 66
     for i, link in enumerate(profile["links"]):
-        # same size box in every tile, with an even gap between them
-        gap = 12
-        box_w = (W - 2 * (EDGE) - gap * (count - 1)) / count
-        x = (EDGE) + i * (box_w + gap) - i * width
-        box = 'x="%s" y="8" width="%s" height="%s" rx="12"' % (num(x), num(box_w), height - 16)
-        body = ['<rect width="%s" height="%s" fill="%s"/>' % (num(width), height, BG)]
+        box = 'x="%s" y="5" width="%s" height="%s" rx="12"' % (EDGE, W - 2 * EDGE, height - 10)
+        body = ['<rect width="%s" height="%s" fill="%s"/>' % (W, height, BG)]
         body.append('<rect %s fill="#05070B" stroke="%s"/>' % (box, LINE))
+        # a point of light that travels round the border
         body.append('<rect %s fill="none" stroke="%s" stroke-width="1.4" stroke-linecap="round" pathLength="1" '
-                    'stroke-dasharray=".1 .9" style="animation:orbit 7s linear infinite;animation-delay:-%ss"/>'
+                    'stroke-dasharray=".05 .95" style="animation:orbit 9s linear infinite;animation-delay:-%ss"/>'
                     % (box, ICE, num(i * 2.3)))
-        body.append(mono(x + 20, 44, link["label"], 9.5, ICE, weight=700, spacing=1.5))
-        size = 13.5 if len(link["value"]) <= 20 else 11
-        body.append(mono(x + 20, 70, link["value"], size, STAR))
-        save("link-%s.svg" % link["id"], svg(width, height, "%s: %s" % (link["label"].capitalize(), link["value"]), "".join(body)))
+        if MOBILE:
+            body.append(mono(EDGE + 18, 32, link["label"], 9.5, ICE, weight=700, spacing=1.5))
+            body.append(mono(EDGE + 18, 54, link["value"], 13, STAR))
+        else:
+            body.append(mono(EDGE + 22, height / 2 + 4, link["label"], 10, ICE, weight=700, spacing=1.5))
+            body.append(mono(EDGE + 150, height / 2 + 5, link["value"], 14, STAR))
+        ax = W - EDGE - 30
+        body.append('<path d="M%s %s l9 -9 m-7 0 h7 v7" fill="none" stroke="%s" stroke-width="1.4" stroke-linecap="round" '
+                    'stroke-linejoin="round"/>' % (num(ax), num(height / 2 + 5), MUTED))
+        save("link-%s.svg" % link["id"], svg(W, height, "%s: %s" % (link["label"].capitalize(), link["value"]), "".join(body)))
 
 
 def footer():
     height = 130
     rng = random.Random(8)
+    message = "THE STATS AND THE NIGHT SKY REDRAW THEMSELVES EVERY DAY FROM LIVE GITHUB DATA"
+    text = wrap(message, 44) if MOBILE else [message]
     # low hills on the horizon, drawn from a fixed set of points so they never change
     hills = "M0 104 L70 92 L150 100 L240 78 L330 96 L420 84 L520 100 L610 80 L700 94 L790 86 L880 100 L880 160 L0 160 Z"
     body = ['<rect y="-30" width="%s" height="%s" rx="18" fill="%s"/>' % (W, height + 30, BG)]
-    body.append(starfield(rng, 14, W, 30))            # above the line of text
-    body.append(starfield(rng, 30, W, 86, top=56))    # and below it
+    body.append(starfield(rng, 14, W, 26))            # above the text
+    body.append(starfield(rng, 30, W, 86, top=66))    # and below it
     body.append('<clipPath id="round"><rect y="-30" width="%s" height="%s" rx="18"/></clipPath>' % (W, height + 30))
     body.append('<g clip-path="url(#round)"><ellipse cx="%s" cy="118" rx="%s" ry="46" fill="url(#dawn)"/>'
-                '<path d="%s" transform="scale(%s 1)" fill="#05070B" stroke="%s" stroke-width="1"/></g>' % (num(W / 2), num(W / 2 - 20), hills, num(W / 880), LINE))
-    body.append(mono(W / 2, 46, "THE STATS AND THE NIGHT SKY REDRAW THEMSELVES EVERY DAY FROM LIVE GITHUB DATA",
-                     9, DIM, anchor="middle", spacing=1.4))
+                '<path d="%s" transform="scale(%s 1)" fill="#05070B" stroke="%s" stroke-width="1"/></g>'
+                % (num(W / 2), num(W / 2 - 20), hills, num(W / 880), LINE))
+    y = 50 - 7 * (len(text) - 1)
+    for line in text:
+        body.append(mono(W / 2, y, line, 9, DIM, anchor="middle", spacing=1.2))
+        y += 15
     defs = ('<radialGradient id="dawn"><stop offset="0" stop-color="%s" stop-opacity=".22"/>'
             '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (ICE, ICE))
-    save("footer.svg", svg(W, height, "The stats and the night sky redraw themselves every day from live GitHub data", "".join(body), defs))
+    save("footer.svg", svg(W, height, message.capitalize(), "".join(body), defs))
 
 
-def write_readme(profile, projects):
-    """The README is only a stack of the panels, so it is rebuilt to match the cards that were drawn."""
-    def image(name, alt, width="100%"):
-        return '<img src="./assets/%s" width="%s" align="top" alt="%s">' % (name, width, escape(alt, {'"': "&quot;"}))
+def write_readme(profile):
+    """The README is a stack of the panels. Each one has a phone version that GitHub swaps in on small screens."""
+    def image(name, alt):
+        return ('<picture><source media="(max-width: 768px)" srcset="./assets/m-%s">'
+                '<img src="./assets/%s" width="100%%" align="top" alt="%s"></picture>'
+                % (name, name, escape(alt, {'"': "&quot;"})))
 
     lines = ['<p align="center">']
     lines.append(image("header.svg", "%s. %s. %s" % (profile["name"], ". ".join(profile["typed_lines"]), " ".join(profile["about"]))))
     lines.append(image("stats.svg", "GitHub stats, redrawn daily from live data"))
     lines.append(image("sky.svg", "A year of contributions drawn as a night sky, one star per day"))
-    lines.append(image("projects.svg", "Things I've built"))
-    for i in range(0, len(projects), 2):
-        pair = projects[i:i + 2]
-        size = "50%" if len(pair) == 2 else "100%"
-        lines.append("".join('<a href="%s">%s</a>' % (p["url"], image("card-%s.svg" % p["id"],
-                     "%s. %s %s." % (p["title"], p["text"], ", ".join(p["tech"])), size)) for p in pair))
-    if profile.get("stack"):
-        lines.append(image("stack.svg", "Tools I use. " + " ".join(
-            "%s: %s." % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])))
+    lines.append(image("stack.svg", "Tools I use. " + " ".join(
+        "%s: %s." % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])))
     lines.append(image("links.svg", "Find me"))
-    lines.append("".join('<a href="%s">%s</a>' % (l["url"], image("link-%s.svg" % l["id"],
-                 "%s: %s" % (l["label"].capitalize(), l["value"]), "33.33%")) for l in profile["links"]))
+    for link in profile["links"]:
+        lines.append('<a href="%s">%s</a>' % (link["url"], image("link-%s.svg" % link["id"],
+                     "%s: %s" % (link["label"].capitalize(), link["value"]))))
     lines.append(image("footer.svg", "The stats and the night sky redraw themselves every day from live GitHub data"))
     lines.append("</p>")
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -589,27 +598,32 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def use_layout(mobile):
+    """Switch between the wide layout and the narrow one drawn for phones."""
+    global W, PAD, EDGE, MOBILE, PREFIX
+    MOBILE = mobile
+    W, PAD, EDGE, PREFIX = (360, 18, 8, "m-") if mobile else (800, 28, 16, "")
+
+
 def main():
     profile = json.loads((HERE / "profile.json").read_text(encoding="utf-8"))
     stats = load("stats.json")
     calendar = load("calendar.json")
 
-    header(profile)
-    stats_panel(stats)
-    sky_panel(stats, calendar)
-    title_panel("projects.svg", "03", "THINGS I'VE BUILT")
-    projects = public_projects(profile, stats)
-    project_cards(projects)
-    # the tools panel is optional: it is only drawn if profile.json has a "stack" list
-    has_stack = bool(profile.get("stack"))
-    if has_stack:
+    for old in ASSETS.glob("*.svg"):
+        old.unlink()
+
+    for mobile in (False, True):
+        use_layout(mobile)
+        header(profile)
+        stats_panel(stats)
+        sky_panel(stats, calendar)
         stack_panel(profile)
-    elif (ASSETS / "stack.svg").exists():
-        (ASSETS / "stack.svg").unlink()
-    title_panel("links.svg", "05" if has_stack else "04", "FIND ME")
-    link_tiles(profile)
-    footer()
-    write_readme(profile, projects)
+        title_panel("links.svg", "04", "FIND ME")
+        link_rows(profile)
+        footer()
+
+    write_readme(profile)
     print("Drew the panels into", ASSETS)
 
 

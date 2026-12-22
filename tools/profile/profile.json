@@ -33,53 +33,45 @@
       "url": "mailto:arleia.hebberd@outlook.com"
     }
   ],
-  "projects": [
+  "stack": [
     {
-      "id": "trademe",
-      "title": "Trade Me Listing Checker",
-      "text": "Flags counterfeit and scam patterns in a Trade Me listing before you bid or buy.",
-      "tech": [
+      "label": "I BUILD WITH",
+      "items": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "C#",
+        "SQL"
+      ]
+    },
+    {
+      "label": "LIBRARIES",
+      "items": [
+        "Three.js",
         "Node.js",
         "Express",
-        "JavaScript"
-      ],
-      "url": "https://github.com/Arl-Heb/trademe-listing-checker",
-      "repo": "trademe-listing-checker"
-    },
-    {
-      "id": "clash-hub",
-      "title": "Clash Hub",
-      "text": "Clash Royale player profiles, matches and clan search, behind a serverless API proxy.",
-      "tech": [
-        "JavaScript",
-        "Serverless API",
-        "HTML and CSS"
-      ],
-      "url": "https://github.com/Arl-Heb/ClashRoyale-API-Project-Hosted",
-      "repo": "ClashRoyale-API-Project-Hosted"
-    },
-    {
-      "id": "op-shop-guide",
-      "title": "Christchurch Op Shop Guide",
-      "text": "A searchable map of Christchurch op shops, filtered by category and opening day.",
-      "tech": [
         "Leaflet",
-        "OpenStreetMap",
-        "Vanilla JS"
-      ],
-      "url": "https://github.com/Arl-Heb/mission-2-op-shop-website",
-      "repo": "mission-2-op-shop-website"
+        ".NET and WPF",
+        "Entity Framework"
+      ]
     },
     {
-      "id": "diego",
-      "title": "Diego the Owl",
-      "text": "A 3D owl you can spin and zoom, built entirely from simple Three.js shapes.",
-      "tech": [
-        "Three.js",
-        "JavaScript"
-      ],
-      "url": "https://github.com/Arl-Heb/diego-the-owl",
-      "repo": "diego-the-owl"
+      "label": "AROUND THE CODE",
+      "items": [
+        "REST APIs",
+        "Git",
+        "GitHub Actions",
+        "Vercel"
+      ]
+    },
+    {
+      "label": "ALSO USED",
+      "items": [
+        "Python",
+        "Java",
+        "Power BI",
+        "Active Directory"
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="266.67" height="104" viewBox="0 0 266.67 104" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="66" viewBox="0 0 800 66" role="img">
 <title>Linkedin: arleia-hebberd</title>
 <style>
 .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
@@ -21,5 +21,5 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
 </style>
 <defs></defs>
-<rect width="266.67" height="104" fill="#000000"/><rect x="9.33" y="8" width="248" height="88" rx="12" fill="#05070B" stroke="#1E293B"/><rect x="9.33" y="8" width="248" height="88" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" pathLength="1" stroke-dasharray=".1 .9" style="animation:orbit 7s linear infinite;animation-delay:-2.3s"/><text class="mono" x="29.33" y="44" font-size="9.5" font-weight="700" fill="#7DD3FC" text-anchor="start" textLength="57.6" lengthAdjust="spacing" >LINKEDIN</text><text class="mono" x="29.33" y="70" font-size="13.5" font-weight="400" fill="#F8FAFC" text-anchor="start" textLength="113.4" lengthAdjust="spacing" >arleia-hebberd</text>
+<rect width="800" height="66" fill="#000000"/><rect x="16" y="5" width="768" height="56" rx="12" fill="#05070B" stroke="#1E293B"/><rect x="16" y="5" width="768" height="56" rx="12" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" pathLength="1" stroke-dasharray=".05 .95" style="animation:orbit 9s linear infinite;animation-delay:-2.3s"/><text class="mono" x="38" y="37" font-size="10" font-weight="700" fill="#7DD3FC" text-anchor="start" textLength="60" lengthAdjust="spacing" >LINKEDIN</text><text class="mono" x="166" y="38" font-size="14" font-weight="400" fill="#F8FAFC" text-anchor="start" textLength="117.6" lengthAdjust="spacing" >arleia-hebberd</text><path d="M754 38 l9 -9 m-7 0 h7 v7" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
