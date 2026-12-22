@@ -78,7 +78,13 @@
     {
       "label": "AI",
       "items": [
-        "Claude"
+        "Claude",
+        "Claude Code",
+        "ChatGPT",
+        "Codex",
+        "Microsoft Copilot",
+        "Ollama",
+        "Azure AI"
       ]
     },
     {
