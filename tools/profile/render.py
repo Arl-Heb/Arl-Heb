@@ -263,18 +263,19 @@ def header(profile):
 def pick_tiles(stats):
     """Choose which numbers to show. Small counts that say little are left out."""
     since = stats["created_at"][:4]
+    # strongest numbers first. Streaks and active days only appear once they are worth showing
     options = [
         (True, stats["contributions_year"], "CONTRIBUTIONS, PAST YEAR"),
         (stats["contributions_all"] > stats["contributions_year"], stats["contributions_all"], "CONTRIBUTIONS, ALL TIME"),
-        (stats["active_days"] > 0, stats["active_days"], "ACTIVE DAYS, PAST YEAR"),
-        (stats["streak_longest"] > 1, stats["streak_longest"], "LONGEST STREAK, DAYS"),
-        (stats["streak_current"] > 1, stats["streak_current"], "CURRENT STREAK, DAYS"),
-        (bool(stats["busiest_weekday"]), stats["busiest_weekday"], "MOST ACTIVE DAY"),
         (stats["repos"] > 0, stats["repos"], "PUBLIC REPOSITORIES"),
-        (len(stats["languages"]) > 1, len(stats["languages"]), "LANGUAGES USED"),
+        (bool(stats["busiest_weekday"]), stats["busiest_weekday"], "MOST ACTIVE DAY"),
+        (stats["active_days"] >= 100, stats["active_days"], "ACTIVE DAYS, PAST YEAR"),
+        (stats["streak_longest"] >= 14, stats["streak_longest"], "LONGEST STREAK, DAYS"),
+        (stats["streak_current"] >= 5, stats["streak_current"], "CURRENT STREAK, DAYS"),
         (stats["pull_requests"] >= 5, stats["pull_requests"], "PULL REQUESTS"),
         (stats["stars"] >= 5, stats["stars"], "STARS EARNED"),
         (stats["followers"] >= 10, stats["followers"], "FOLLOWERS"),
+        (len(stats["languages"]) > 1, len(stats["languages"]), "LANGUAGES USED"),
         (True, since, "ON GITHUB SINCE"),
     ]
     tiles = [(value, label) for show, value, label in options if show]
@@ -409,10 +410,11 @@ def sky_panel(stats, calendar):
         if lvl == 0:
             quiet.append('<circle cx="%s" cy="%s" r=".7"/>' % (num(x), num(y)))
             continue
-        r = [0, 1.1, 1.6, 2.2, 3.0][lvl]
+        # even a one commit day is a clear star. Busier days are bigger and whiter
+        r = [0, 1.7, 2.2, 2.7, 3.3][lvl]
         fill = [None, ICE, ICE, STAR, STAR][lvl]
-        opacity = [0, 0.55, 0.85, 1, 1][lvl]
-        if lvl == 4:
+        opacity = [0, 0.85, 1, 1, 1][lvl]
+        if lvl >= 3:
             bright.append('<circle cx="%s" cy="%s" r="11" fill="url(#glow)" style="animation:pulse %ss ease-in-out infinite;'
                           'animation-delay:-%ss"/>' % (num(x), num(y), num(rng.uniform(3, 6)), num(rng.uniform(0, 5))))
         if lvl >= 2 and rng.random() < 0.6:
@@ -431,7 +433,8 @@ def sky_panel(stats, calendar):
     chosen.sort(key=lambda p: p[0]["date"])
 
     body.append('<g fill="%s">%s</g>' % (FAINT, "".join(quiet)))
-    if len(chosen) >= 3:
+    # the joining line only appears once there are enough stars for it to read as a constellation
+    if len(chosen) >= 3 and len(busy) >= 60:
         path = " ".join("%s,%s" % (num(p[1]), num(p[2])) for p in chosen)
         body.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="1" stroke-opacity=".65" stroke-linejoin="round" '
                     'pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:redraw 16s ease-in-out .8s infinite"/>'
