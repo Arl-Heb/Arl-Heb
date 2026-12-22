@@ -454,11 +454,25 @@ def title_panel(name, index, label, note=""):
     save(name, svg(W, 70, label.capitalize(), body))
 
 
-def project_cards(profile):
-    width, height = W / 2, 196
-    for i, project in enumerate(profile["projects"]):
+def public_projects(profile, stats):
+    """Only keep project cards whose repo is public. Cards with no repo, like the portfolio, always stay."""
+    if not stats or "public_repos" not in stats:
+        return profile["projects"]
+    public = [name.lower() for name in stats["public_repos"]]
+    return [p for p in profile["projects"] if "repo" not in p or p["repo"].lower() in public]
+
+
+def project_cards(projects):
+    for old in ASSETS.glob("card-*.svg"):
+        old.unlink()
+
+    height = 196
+    for i, project in enumerate(projects):
+        # an odd card left at the end gets the full width to itself
+        alone = i == len(projects) - 1 and i % 2 == 0
+        width = W if alone else W / 2
         x = EDGE if i % 2 == 0 else 12
-        box_w = width - x - (12 if i % 2 == 0 else EDGE)
+        box_w = width - x - (EDGE if alone or i % 2 else 12)
         box = 'x="%s" y="10" width="%s" height="%s" rx="12"' % (num(x), num(box_w), height - 20)
         inner = x + 22
 
@@ -474,7 +488,7 @@ def project_cards(profile):
                     'stroke-linejoin="round"/>' % (num(ax), MUTED))
         body.append(sans(inner, 78, project["title"], 19, STAR, 600))
         y = 104
-        for line in wrap(project["text"], 46)[:3]:
+        for line in wrap(project["text"], 100 if alone else 46)[:3]:
             body.append(sans(inner, y, line, 13.5, MUTED))
             y += 20
         body.append(mono(inner, height - 32, "  /  ".join(project["tech"]).upper(), 9.5, ICE, spacing=0.8))
@@ -544,6 +558,31 @@ def footer():
     save("footer.svg", svg(W, height, "The stats and the night sky redraw themselves every day from live GitHub data", "".join(body), defs))
 
 
+def write_readme(profile, projects):
+    """The README is only a stack of the panels, so it is rebuilt to match the cards that were drawn."""
+    def image(name, alt, width="100%"):
+        return '<img src="./assets/%s" width="%s" align="top" alt="%s">' % (name, width, escape(alt, {'"': "&quot;"}))
+
+    lines = ['<p align="center">']
+    lines.append(image("header.svg", "%s. %s. %s" % (profile["name"], ". ".join(profile["typed_lines"]), " ".join(profile["about"]))))
+    lines.append(image("stats.svg", "GitHub stats, redrawn daily from live data"))
+    lines.append(image("sky.svg", "A year of contributions drawn as a night sky, one star per day"))
+    lines.append(image("projects.svg", "Things I've built"))
+    for i in range(0, len(projects), 2):
+        pair = projects[i:i + 2]
+        size = "50%" if len(pair) == 2 else "100%"
+        lines.append("".join('<a href="%s">%s</a>' % (p["url"], image("card-%s.svg" % p["id"],
+                     "%s. %s %s." % (p["title"], p["text"], ", ".join(p["tech"])), size)) for p in pair))
+    lines.append(image("stack.svg", "Tools I use. " + " ".join(
+        "%s: %s." % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])))
+    lines.append(image("links.svg", "Find me"))
+    lines.append("".join('<a href="%s">%s</a>' % (l["url"], image("link-%s.svg" % l["id"],
+                 "%s: %s" % (l["label"].capitalize(), l["value"]), "33.33%")) for l in profile["links"]))
+    lines.append(image("footer.svg", "The stats and the night sky redraw themselves every day from live GitHub data"))
+    lines.append("</p>")
+    (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def load(name):
     path = DATA / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -558,11 +597,13 @@ def main():
     stats_panel(stats)
     sky_panel(stats, calendar)
     title_panel("projects.svg", "03", "THINGS I'VE BUILT")
-    project_cards(profile)
+    projects = public_projects(profile, stats)
+    project_cards(projects)
     stack_panel(profile)
     title_panel("links.svg", "05", "FIND ME")
     link_tiles(profile)
     footer()
+    write_readme(profile, projects)
     print("Drew the panels into", ASSETS)
 
 

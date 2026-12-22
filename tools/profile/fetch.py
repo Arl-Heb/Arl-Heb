@@ -170,6 +170,7 @@ def main():
         "followers": user["followers"]["totalCount"],
         "pull_requests": user["pullRequests"]["totalCount"],
         "repos": user["repositories"]["totalCount"],
+        "public_repos": [repo["name"] for repo in user["repositories"]["nodes"]],
         "stars": stars,
         "forks": forks,
         "languages": dict(sorted(languages.items(), key=lambda item: -item[1])),

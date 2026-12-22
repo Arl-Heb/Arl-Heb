@@ -43,7 +43,8 @@
         "Express",
         "JavaScript"
       ],
-      "url": "https://github.com/Arl-Heb/trademe-listing-checker"
+      "url": "https://github.com/Arl-Heb/trademe-listing-checker",
+      "repo": "trademe-listing-checker"
     },
     {
       "id": "clash-hub",
@@ -54,7 +55,8 @@
         "Serverless API",
         "HTML and CSS"
       ],
-      "url": "https://github.com/Arl-Heb/ClashRoyale-API-Project-Hosted"
+      "url": "https://github.com/Arl-Heb/ClashRoyale-API-Project-Hosted",
+      "repo": "ClashRoyale-API-Project-Hosted"
     },
     {
       "id": "op-shop-guide",
@@ -65,7 +67,8 @@
         "OpenStreetMap",
         "Vanilla JS"
       ],
-      "url": "https://github.com/Arl-Heb/mission-2-op-shop-website"
+      "url": "https://github.com/Arl-Heb/mission-2-op-shop-website",
+      "repo": "mission-2-op-shop-website"
     },
     {
       "id": "nzftc",
@@ -76,7 +79,8 @@
         "WPF",
         "Entity Framework"
       ],
-      "url": "https://github.com/Arl-Heb/Project-1-Comprehensive-Employee-Management-System-for-NZFTC"
+      "url": "https://github.com/Arl-Heb/Project-1-Comprehensive-Employee-Management-System-for-NZFTC",
+      "repo": "Project-1-Comprehensive-Employee-Management-System-for-NZFTC"
     },
     {
       "id": "diego",
@@ -86,7 +90,8 @@
         "Three.js",
         "JavaScript"
       ],
-      "url": "https://github.com/Arl-Heb/diego-the-owl"
+      "url": "https://github.com/Arl-Heb/diego-the-owl",
+      "repo": "diego-the-owl"
     },
     {
       "id": "portfolio",
