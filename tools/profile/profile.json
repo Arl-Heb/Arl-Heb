@@ -56,12 +56,27 @@
       ]
     },
     {
+      "label": "DATABASES",
+      "items": [
+        "SQLite",
+        "Supabase",
+        "PostgreSQL",
+        "Firebase Firestore"
+      ]
+    },
+    {
       "label": "AROUND THE CODE",
       "items": [
         "REST APIs",
         "Git",
         "GitHub Actions",
         "Vercel"
+      ]
+    },
+    {
+      "label": "AI",
+      "items": [
+        "Claude"
       ]
     },
     {
