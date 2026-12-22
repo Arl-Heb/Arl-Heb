@@ -47,6 +47,8 @@
     {
       "label": "LIBRARIES",
       "items": [
+        "React",
+        "Vite",
         "Three.js",
         "Node.js",
         "Express",
