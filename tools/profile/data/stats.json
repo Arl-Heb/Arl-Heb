@@ -1,0 +1,26 @@
+{
+  "login": "Arl-Heb",
+  "created_at": "2022-03-21T23:53:05Z",
+  "followers": 4,
+  "pull_requests": 55,
+  "repos": 11,
+  "stars": 1,
+  "forks": 0,
+  "languages": {
+    "HTML": 1086677,
+    "JavaScript": 922140,
+    "C#": 366329,
+    "CSS": 348372,
+    "Python": 3986
+  },
+  "contributions_year": 537,
+  "contributions_all": 837,
+  "active_days": 30,
+  "streak_longest": 7,
+  "streak_current": 2,
+  "busiest_weekday": "Monday",
+  "busiest_day": {
+    "date": "2026-12-21",
+    "count": 123
+  }
+}
