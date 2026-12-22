@@ -4,6 +4,19 @@
   "followers": 4,
   "pull_requests": 55,
   "repos": 11,
+  "public_repos": [
+    "ClashRoyale-API-Project-Hosted",
+    "Mi-Itinerario",
+    "Project-1-Comprehensive-Employee-Management-System-for-NZFTC",
+    "sweet-ranker",
+    "BIT703-A2",
+    "trademe-listing-checker",
+    "diego-the-owl",
+    "Arl-Heb",
+    "mission-2-op-shop-website",
+    "FixItGroupProject",
+    "portfolio"
+  ],
   "stars": 1,
   "forks": 0,
   "languages": {
@@ -13,8 +26,8 @@
     "CSS": 348459,
     "Python": 3986
   },
-  "contributions_year": 540,
-  "contributions_all": 840,
+  "contributions_year": 541,
+  "contributions_all": 841,
   "active_days": 30,
   "streak_longest": 7,
   "streak_current": 2,
