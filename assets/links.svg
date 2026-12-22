@@ -21,5 +21,5 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
 </style>
 <defs></defs>
-<rect width="800" height="70" fill="#000000"/><text class="mono" x="28" y="46" font-size="12" font-weight="700" fill="#7DD3FC" text-anchor="start" textLength="14.4" lengthAdjust="spacing" >05</text><text class="mono" x="58" y="46" font-size="12" font-weight="400" fill="#F8FAFC" text-anchor="start" textLength="64.4" lengthAdjust="spacing" >FIND ME</text><line x1="140.4" y1="42" x2="772" y2="42" stroke="#1E293B"/>
+<rect width="800" height="70" fill="#000000"/><text class="mono" x="28" y="46" font-size="12" font-weight="700" fill="#7DD3FC" text-anchor="start" textLength="14.4" lengthAdjust="spacing" >04</text><text class="mono" x="58" y="46" font-size="12" font-weight="400" fill="#F8FAFC" text-anchor="start" textLength="64.4" lengthAdjust="spacing" >FIND ME</text><line x1="140.4" y1="42" x2="772" y2="42" stroke="#1E293B"/>
 </svg>

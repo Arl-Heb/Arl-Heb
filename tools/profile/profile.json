@@ -71,18 +71,6 @@
       "repo": "mission-2-op-shop-website"
     },
     {
-      "id": "nzftc",
-      "title": "NZFTC Employee System",
-      "text": "Desktop app for leave, payroll, training and grievances, with tests run on every push.",
-      "tech": [
-        "C#",
-        "WPF",
-        "Entity Framework"
-      ],
-      "url": "https://github.com/Arl-Heb/Project-1-Comprehensive-Employee-Management-System-for-NZFTC",
-      "repo": "Project-1-Comprehensive-Employee-Management-System-for-NZFTC"
-    },
-    {
       "id": "diego",
       "title": "Diego the Owl",
       "text": "A 3D owl you can spin and zoom, built entirely from simple Three.js shapes.",
@@ -92,57 +80,6 @@
       ],
       "url": "https://github.com/Arl-Heb/diego-the-owl",
       "repo": "diego-the-owl"
-    },
-    {
-      "id": "portfolio",
-      "title": "Portfolio",
-      "text": "The longer story: projects, background and how to get in touch.",
-      "tech": [
-        "Three.js",
-        "GitHub Pages"
-      ],
-      "url": "https://arleiahebberd.nz"
-    }
-  ],
-  "stack": [
-    {
-      "label": "I BUILD WITH",
-      "items": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "C#",
-        "SQL"
-      ]
-    },
-    {
-      "label": "LIBRARIES",
-      "items": [
-        "Three.js",
-        "Node.js",
-        "Express",
-        "Leaflet",
-        ".NET and WPF",
-        "Entity Framework"
-      ]
-    },
-    {
-      "label": "AROUND THE CODE",
-      "items": [
-        "REST APIs",
-        "Git",
-        "GitHub Actions",
-        "Vercel"
-      ]
-    },
-    {
-      "label": "ALSO USED",
-      "items": [
-        "Python",
-        "Java",
-        "Power BI",
-        "Active Directory"
-      ]
     }
   ]
 }

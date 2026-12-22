@@ -573,8 +573,9 @@ def write_readme(profile, projects):
         size = "50%" if len(pair) == 2 else "100%"
         lines.append("".join('<a href="%s">%s</a>' % (p["url"], image("card-%s.svg" % p["id"],
                      "%s. %s %s." % (p["title"], p["text"], ", ".join(p["tech"])), size)) for p in pair))
-    lines.append(image("stack.svg", "Tools I use. " + " ".join(
-        "%s: %s." % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])))
+    if profile.get("stack"):
+        lines.append(image("stack.svg", "Tools I use. " + " ".join(
+            "%s: %s." % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])))
     lines.append(image("links.svg", "Find me"))
     lines.append("".join('<a href="%s">%s</a>' % (l["url"], image("link-%s.svg" % l["id"],
                  "%s: %s" % (l["label"].capitalize(), l["value"]), "33.33%")) for l in profile["links"]))
@@ -599,8 +600,13 @@ def main():
     title_panel("projects.svg", "03", "THINGS I'VE BUILT")
     projects = public_projects(profile, stats)
     project_cards(projects)
-    stack_panel(profile)
-    title_panel("links.svg", "05", "FIND ME")
+    # the tools panel is optional: it is only drawn if profile.json has a "stack" list
+    has_stack = bool(profile.get("stack"))
+    if has_stack:
+        stack_panel(profile)
+    elif (ASSETS / "stack.svg").exists():
+        (ASSETS / "stack.svg").unlink()
+    title_panel("links.svg", "05" if has_stack else "04", "FIND ME")
     link_tiles(profile)
     footer()
     write_readme(profile, projects)
