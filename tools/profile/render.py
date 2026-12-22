@@ -30,8 +30,9 @@ DIM = "#475569"
 FAINT = "#334155"
 LINE = "#1E293B"
 
-W = 880
-PAD = 48
+W = 800      # a narrower canvas makes everything draw bigger in the README column
+PAD = 28
+EDGE = 16    # outer margin for the card and link boxes
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -190,23 +191,23 @@ def header(profile):
 
     # Mahutonga, the Southern Cross, with the two pointer stars beside it
     crux = {
-        "gacrux": (706, 64, 3.0),
-        "acrux": (668, 262, 3.6),
-        "mimosa": (616, 176, 3.2),
-        "imai": (756, 142, 2.3),
-        "ginan": (724, 196, 1.5),
-        "hadar": (556, 268, 3.2),
-        "rigil": (500, 312, 3.7),
+        "gacrux": (626, 64, 3.0),
+        "acrux": (588, 262, 3.6),
+        "mimosa": (536, 176, 3.2),
+        "imai": (676, 142, 2.3),
+        "ginan": (644, 196, 1.5),
+        "hadar": (476, 268, 3.2),
+        "rigil": (420, 312, 3.7),
     }
     lines = [("gacrux", "acrux", 0.6), ("mimosa", "imai", 1.5)]
 
     body = ['<rect width="%s" height="%s" rx="18" fill="%s"/>' % (W, height + 30, BG)]
-    body.append('<ellipse cx="690" cy="170" rx="330" ry="210" fill="url(#haze)"/>')
+    body.append('<ellipse cx="610" cy="170" rx="330" ry="210" fill="url(#haze)"/>')
     body.append(starfield(rng, 130, W, height))
 
     # one shooting star every so often
     body.append('<g style="animation:shoot 11s linear infinite;animation-delay:2s;opacity:0">'
-                '<line x1="840" y1="38" x2="800" y2="56" stroke="url(#trail)" stroke-width="1.4" stroke-linecap="round"/></g>')
+                '<line x1="760" y1="38" x2="720" y2="56" stroke="url(#trail)" stroke-width="1.4" stroke-linecap="round"/></g>')
 
     for a, b, delay in lines:
         ax, ay, _ = crux[a]
@@ -225,13 +226,13 @@ def header(profile):
         body.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (x, y, r, STAR))
 
     body.append('<g class="fade" style="animation-delay:3.2s">'
-                + mono(726, 286, "MĀHUTONGA", 9.5, DIM, spacing=1.5)
-                + mono(726, 301, "SOUTHERN CROSS", 9.5, FAINT, spacing=1.5) + '</g>')
+                + mono(646, 286, "MĀHUTONGA", 9.5, DIM, spacing=1.5)
+                + mono(646, 301, "SOUTHERN CROSS", 9.5, FAINT, spacing=1.5) + '</g>')
 
     # words on the left
     body.append('<g class="rise" style="animation-delay:.2s">' + mono(PAD, 96, profile["greeting"], 12, MUTED, spacing=3) + '</g>')
     body.append('<g class="rise" style="animation-delay:.45s">'
-                + sans(PAD - 3, 158, profile["name"], 54, STAR, 300, extra='letter-spacing="1"') + '</g>')
+                + sans(PAD - 3, 158, profile["name"], 58, STAR, 300, extra='letter-spacing="1"') + '</g>')
     body.append('<line class="fade" style="animation-delay:.9s" x1="%s" y1="186" x2="%s" y2="186" stroke="%s" stroke-width="2"/>'
                 % (PAD, PAD + 56, ICE))
     body.append(typed(profile["typed_lines"], PAD, 228, 17))
@@ -301,7 +302,18 @@ def stats_panel(stats):
     shades = [STAR, ICE, "#38BDF8", "#0EA5E9", "#0369A1", FAINT]
 
     bar_y = top + rows * (tile_h + gap) + 34
-    height = bar_y + 78 if shown else bar_y - 10
+
+    # work out where each legend label sits, wrapping to a new row when the line is full
+    legend = []
+    lx, ly = PAD, bar_y + 38
+    for name, size in shown:
+        label = "%s %.1f%%" % (name, 100 * size / total)
+        width = 15 + mono_width(label, 11) + 24
+        if lx + width - 24 > W - PAD:
+            lx, ly = PAD, ly + 24
+        legend.append((lx, ly, label))
+        lx += width
+    height = ly + 40 if shown else bar_y - 10
     body = ['<rect width="%s" height="%s" fill="%s"/>' % (W, height, BG), heading("01", "STATS")]
 
     described = []
@@ -332,14 +344,11 @@ def stats_panel(stats):
             x += width
         body.append('</g>')
 
-        x = PAD
-        for i, (name, size) in enumerate(shown):
-            label = "%s %.1f%%" % (name, 100 * size / total)
+        for i, (x, y, label) in enumerate(legend):
             described.append(label)
             body.append('<g class="fade" style="animation-delay:%ss">' % num(1.2 + 0.12 * i)
-                        + '<circle cx="%s" cy="%s" r="4" fill="%s"/>' % (num(x + 4), bar_y + 34, shades[i])
-                        + mono(x + 15, bar_y + 38, label, 11, MUTED) + '</g>')
-            x += 15 + mono_width(label, 11) + 24
+                        + '<circle cx="%s" cy="%s" r="4" fill="%s"/>' % (num(x + 4), y - 4, shades[i])
+                        + mono(x + 15, y, label, 11, MUTED) + '</g>')
 
     save("stats.svg", svg(W, height, "Stats: " + "; ".join(described), "".join(body)))
 
@@ -448,8 +457,8 @@ def title_panel(name, index, label, note=""):
 def project_cards(profile):
     width, height = W / 2, 196
     for i, project in enumerate(profile["projects"]):
-        x = PAD - 24 if i % 2 == 0 else 12
-        box_w = width - x - (12 if i % 2 == 0 else PAD - 24)
+        x = EDGE if i % 2 == 0 else 12
+        box_w = width - x - (12 if i % 2 == 0 else EDGE)
         box = 'x="%s" y="10" width="%s" height="%s" rx="12"' % (num(x), num(box_w), height - 20)
         inner = x + 22
 
@@ -465,7 +474,7 @@ def project_cards(profile):
                     'stroke-linejoin="round"/>' % (num(ax), MUTED))
         body.append(sans(inner, 78, project["title"], 19, STAR, 600))
         y = 104
-        for line in wrap(project["text"], 48)[:3]:
+        for line in wrap(project["text"], 46)[:3]:
             body.append(sans(inner, y, line, 13.5, MUTED))
             y += 20
         body.append(mono(inner, height - 32, "  /  ".join(project["tech"]).upper(), 9.5, ICE, spacing=0.8))
@@ -484,14 +493,14 @@ def stack_panel(profile):
         y = top + r * row_h
         quiet = r == len(profile["stack"]) - 1
         body.append(mono(PAD, y + 19, group["label"], 9.5, DIM, spacing=1.5))
-        x = PAD + 160
+        x = PAD + 140
         for item in group["items"]:
-            chip_w = mono_width(item, 12) + 26
+            chip_w = mono_width(item, 12) + 22
             body.append('<g class="rise" style="animation-delay:%ss">' % num(0.07 * count)
                         + '<rect x="%s" y="%s" width="%s" height="30" rx="15" fill="none" stroke="%s"/>'
                           % (num(x), y, num(chip_w), LINE if quiet else FAINT)
-                        + mono(x + 13, y + 19.5, item, 12, MUTED if quiet else STAR) + '</g>')
-            x += chip_w + 10
+                        + mono(x + 11, y + 19.5, item, 12, MUTED if quiet else STAR) + '</g>')
+            x += chip_w + 8
             count += 1
     title = "Tools I use. " + ". ".join("%s: %s" % (g["label"].capitalize(), ", ".join(g["items"])) for g in profile["stack"])
     save("stack.svg", svg(W, height, title, "".join(body)))
@@ -503,8 +512,8 @@ def link_tiles(profile):
     for i, link in enumerate(profile["links"]):
         # same size box in every tile, with an even gap between them
         gap = 12
-        box_w = (W - 2 * (PAD - 24) - gap * (count - 1)) / count
-        x = (PAD - 24) + i * (box_w + gap) - i * width
+        box_w = (W - 2 * (EDGE) - gap * (count - 1)) / count
+        x = (EDGE) + i * (box_w + gap) - i * width
         box = 'x="%s" y="8" width="%s" height="%s" rx="12"' % (num(x), num(box_w), height - 16)
         body = ['<rect width="%s" height="%s" fill="%s"/>' % (num(width), height, BG)]
         body.append('<rect %s fill="#05070B" stroke="%s"/>' % (box, LINE))
@@ -526,8 +535,8 @@ def footer():
     body.append(starfield(rng, 14, W, 30))            # above the line of text
     body.append(starfield(rng, 30, W, 86, top=56))    # and below it
     body.append('<clipPath id="round"><rect y="-30" width="%s" height="%s" rx="18"/></clipPath>' % (W, height + 30))
-    body.append('<g clip-path="url(#round)"><ellipse cx="440" cy="118" rx="420" ry="46" fill="url(#dawn)"/>'
-                '<path d="%s" fill="#05070B" stroke="%s" stroke-width="1"/></g>' % (hills, LINE))
+    body.append('<g clip-path="url(#round)"><ellipse cx="%s" cy="118" rx="%s" ry="46" fill="url(#dawn)"/>'
+                '<path d="%s" transform="scale(%s 1)" fill="#05070B" stroke="%s" stroke-width="1"/></g>' % (num(W / 2), num(W / 2 - 20), hills, num(W / 880), LINE))
     body.append(mono(W / 2, 46, "THE STATS AND THE NIGHT SKY REDRAW THEMSELVES EVERY DAY FROM LIVE GITHUB DATA",
                      9, DIM, anchor="middle", spacing=1.4))
     defs = ('<radialGradient id="dawn"><stop offset="0" stop-color="%s" stop-opacity=".22"/>'

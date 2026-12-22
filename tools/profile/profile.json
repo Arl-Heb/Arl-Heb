@@ -48,7 +48,7 @@
     {
       "id": "clash-hub",
       "title": "Clash Hub",
-      "text": "Clash Royale player profiles, recent matches and clan search, behind a serverless API proxy.",
+      "text": "Clash Royale player profiles, matches and clan search, behind a serverless API proxy.",
       "tech": [
         "JavaScript",
         "Serverless API",
