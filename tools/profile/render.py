@@ -47,7 +47,6 @@ STYLE = """
 @keyframes pulse{0%%,100%%{opacity:.35}50%%{opacity:.9}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes blink{0%%,49%%{opacity:1}50%%,100%%{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes orbit{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes redraw{0%%{stroke-dashoffset:1;opacity:1}35%%{stroke-dashoffset:0;opacity:1}88%%{stroke-dashoffset:0;opacity:1}100%%{stroke-dashoffset:0;opacity:0}}
@@ -147,43 +146,20 @@ GLOW = ('<radialGradient id="glow"><stop offset="0" stop-color="%s" stop-opacity
 
 
 # ---------------------------------------------------------------
-# Header: name, typed lines and the Southern Cross drawing itself
+# Header: name, rotating lines and the Southern Cross drawing itself
 # ---------------------------------------------------------------
-def typed(lines, x, y, size):
-    """Type each line out in turn, hold it, delete it, move to the next."""
-    slot = 5.0
+def cycling(lines, x, y, size):
+    """Show the lines one at a time. Each one drifts up into place, holds, then fades out for the next."""
+    slot = 4.0
     total = slot * len(lines)
-    step = size * 0.6
-    out = []
-    cursor_times = ["0"]
-    cursor_values = [num(x)]
-
+    share = 100.0 / len(lines)
+    out = ['<style>@keyframes swap{0%%{opacity:0;transform:translateY(7px)}%s%%{opacity:1;transform:translateY(0)}'
+           '%s%%{opacity:1;transform:translateY(0)}%s%%{opacity:0;transform:translateY(-7px)}100%%{opacity:0}}'
+           '@media (prefers-reduced-motion:reduce){.later{display:none}}</style>'
+           % (num(share * 0.14), num(share * 0.86), num(share))]
     for i, line in enumerate(lines):
-        n = len(line)
-        times = ["0"]
-        values = ["0"]
-        events = []
-        for k in range(1, n + 1):
-            events.append((i * slot + 1.3 * k / n, k))
-        for k in range(n - 1, -1, -1):
-            events.append((i * slot + 4.1 + 0.5 * (n - k) / n, k))
-        for when, k in events:
-            times.append("%.4f" % (when / total))
-            values.append(num(k * step))
-            cursor_times.append("%.4f" % (when / total))
-            cursor_values.append(num(x + k * step))
-
-        out.append('<clipPath id="type%d"><rect x="%s" y="%s" width="0" height="%s">'
-                   '<animate attributeName="width" calcMode="discrete" dur="%ss" repeatCount="indefinite" '
-                   'keyTimes="%s" values="%s"/></rect></clipPath>'
-                   % (i, num(x), num(y - size), num(size * 1.5), num(total), ";".join(times), ";".join(values)))
-        out.append('<g clip-path="url(#type%d)">%s</g>' % (i, mono(x, y, line, size, ICE)))
-
-    out.append('<rect y="%s" width="%s" height="%s" fill="%s" style="animation:blink 1s steps(1) infinite">'
-               '<animate attributeName="x" calcMode="discrete" dur="%ss" repeatCount="indefinite" '
-               'keyTimes="%s" values="%s"/></rect>'
-               % (num(y - size + 2), num(step * 0.9), num(size * 1.1), ICE, num(total),
-                  ";".join(cursor_times), ";".join(cursor_values)))
+        out.append('<g class="%s" style="opacity:0;animation:swap %ss ease-in-out %ss infinite">%s</g>'
+                   % ("later" if i else "first", num(total), num(0.9 + i * slot), mono(x, y, line, size, ICE)))
     return "".join(out)
 
 
@@ -255,7 +231,7 @@ def header(profile):
                 + sans(PAD - 2, rows["name"], profile["name"], rows["name_size"], STAR, 300, extra='letter-spacing="1"') + '</g>')
     body.append('<line class="fade" style="animation-delay:.9s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'
                 % (PAD, rows["rule"], PAD + 56, rows["rule"], ICE))
-    body.append(typed(profile["typed_lines"], PAD, rows["typed"], rows["typed_size"]))
+    body.append(cycling(profile["typed_lines"], PAD, rows["typed"], rows["typed_size"]))
 
     y = rows["about"]
     for i, line in enumerate(about):
