@@ -22,7 +22,7 @@
   "stars": 1,
   "forks": 0,
   "languages": {
-    "Python": 2579040,
+    "Python": 2708089,
     "JavaScript": 1553182,
     "HTML": 1430796,
     "C#": 586856,
@@ -30,9 +30,9 @@
     "TypeScript": 102601,
     "Mako": 408
   },
-  "lines_of_code": 136332,
+  "lines_of_code": 138811,
   "lines_by_repo": {
-    "nexus-bioai-public": 59660,
+    "nexus-bioai-public": 62139,
     "Project-1-Comprehensive-Employee-Management-System-for-NZFTC": 18688,
     "portfolio": 17648,
     "FixItGroupProject": 11521,
@@ -46,8 +46,8 @@
     "Arl-Heb": 774,
     "diego-the-owl": 750
   },
-  "contributions_year": 667,
-  "contributions_all": 967,
+  "contributions_year": 668,
+  "contributions_all": 968,
   "active_days": 32,
   "streak_longest": 7,
   "streak_current": 4,
