@@ -1,10 +1,11 @@
 """Fetch public GitHub numbers for the profile README.
 
 Writes two files into tools/profile/data:
-  stats.json     totals, streaks, languages
+  stats.json     totals, streaks, languages, lines of code
   calendar.json  one entry per day for the last year
 
 Only uses the standard library, so there is nothing to install.
+The lines of code are counted by lines.py.
 """
 
 import datetime
@@ -13,6 +14,8 @@ import os
 import pathlib
 import sys
 import urllib.request
+
+import lines
 
 HERE = pathlib.Path(__file__).parent
 DATA = HERE / "data"
@@ -164,6 +167,16 @@ def main():
         by_weekday[datetime.date.fromisoformat(day["date"]).weekday()] += day["count"]
     busiest = max(last_year, key=lambda d: d["count"]) if last_year else None
 
+    # lines of code across the same public repos. if a repo can't be downloaded
+    # today its last count is kept, so the total doesn't dip for a day
+    names = [repo["name"] for repo in user["repositories"]["nodes"]]
+    try:
+        before = json.loads((DATA / "stats.json").read_text(encoding="utf-8")).get("lines_by_repo", {})
+    except (OSError, ValueError):
+        before = {}
+    counted = lines.count_repos(login, names, profile.get("lines_skip", []))
+    lines_by_repo = {name: counted.get(name, before.get(name, 0)) for name in names}
+
     stats = {
         "login": login,
         "created_at": user["createdAt"],
@@ -174,6 +187,8 @@ def main():
         "stars": stars,
         "forks": forks,
         "languages": dict(sorted(languages.items(), key=lambda item: -item[1])),
+        "lines_of_code": sum(lines_by_repo.values()),
+        "lines_by_repo": dict(sorted(lines_by_repo.items(), key=lambda item: -item[1])),
         "contributions_year": sum(d["count"] for d in last_year),
         "contributions_all": total_all,
         "active_days": sum(1 for d in last_year if d["count"] > 0),
@@ -187,6 +202,9 @@ def main():
     (DATA / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
     (DATA / "calendar.json").write_text(json.dumps(last_year) + "\n", encoding="utf-8")
     print("Fetched", stats["contributions_year"], "contributions in the last year for", login)
+    print("Counted {:,} lines of code in {} public repos".format(stats["lines_of_code"], len(names)))
+    for name, count in stats["lines_by_repo"].items():
+        print("  {:>8,}  {}".format(count, name))
 
 
 if __name__ == "__main__":

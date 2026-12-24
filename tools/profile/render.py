@@ -263,10 +263,13 @@ def header(profile):
 def pick_tiles(stats):
     """Choose which numbers to show. Small counts that say little are left out."""
     since = stats["created_at"][:4]
-    # strongest numbers first. Streaks and active days only appear once they are worth showing
+    # strongest numbers first. Streaks and active days only appear once they are worth showing.
+    # The past year's contributions are not a tile: the night sky panel already says them
+    lines_of_code = stats.get("lines_of_code", 0)
+    one_year_only = stats["contributions_all"] <= stats["contributions_year"]
     options = [
-        (True, stats["contributions_year"], "CONTRIBUTIONS, PAST YEAR"),
-        (stats["contributions_all"] > stats["contributions_year"], stats["contributions_all"], "CONTRIBUTIONS, ALL TIME"),
+        (lines_of_code > 0, lines_of_code, "LINES OF PUBLIC CODE"),
+        (True, stats["contributions_all"], "CONTRIBUTIONS, PAST YEAR" if one_year_only else "CONTRIBUTIONS, ALL TIME"),
         (stats["repos"] > 0, stats["repos"], "PUBLIC REPOSITORIES"),
         (bool(stats["busiest_weekday"]), stats["busiest_weekday"], "MOST ACTIVE DAY"),
         (stats["active_days"] >= 100, stats["active_days"], "ACTIVE DAYS, PAST YEAR"),

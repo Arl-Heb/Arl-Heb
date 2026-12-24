@@ -1,5 +1,8 @@
 {
   "login": "Arl-Heb",
+  "lines_skip": [
+    "portfolio/work/"
+  ],
   "greeting": "KIA ORA, I'M",
   "name": "Arleia Hebberd",
   "typed_lines": [
