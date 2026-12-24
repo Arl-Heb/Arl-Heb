@@ -2,8 +2,8 @@
   "login": "Arl-Heb",
   "created_at": "2022-03-21T23:53:05Z",
   "followers": 4,
-  "pull_requests": 69,
-  "repos": 12,
+  "pull_requests": 70,
+  "repos": 13,
   "public_repos": [
     "ClashRoyale-API-Project-Hosted",
     "Mi-Itinerario",
@@ -16,23 +16,25 @@
     "mission-2-op-shop-website",
     "FixItGroupProject",
     "portfolio",
-    "hot-sauce-3d"
+    "hot-sauce-3d",
+    "nexus-bioai-public"
   ],
   "stars": 1,
   "forks": 0,
   "languages": {
-    "JavaScript": 1469537,
-    "HTML": 1325559,
+    "Python": 2579040,
+    "JavaScript": 1553182,
+    "HTML": 1430796,
     "C#": 586856,
-    "CSS": 406398,
+    "CSS": 450731,
     "TypeScript": 102601,
-    "Python": 45098
+    "Mako": 408
   },
-  "contributions_year": 651,
-  "contributions_all": 951,
-  "active_days": 31,
+  "contributions_year": 666,
+  "contributions_all": 966,
+  "active_days": 32,
   "streak_longest": 7,
-  "streak_current": 3,
+  "streak_current": 4,
   "busiest_weekday": "Tuesday",
   "busiest_day": {
     "date": "2026-12-21",
